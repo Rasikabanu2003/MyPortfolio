@@ -1,0 +1,31 @@
+.personal-bg {
+  background: linear-gradient(135deg, #7f00ff, #e100ff);
+  position: relative;
+  overflow: hidden;
+}
+
+.personal-bg::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 10%, transparent 10%) repeat;
+  animation: floatBackground 20s linear infinite;
+}
+
+@keyframes floatBackground {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-50%, -50%); }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(12px); /* ✅ for Safari */
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.info-card:hover {
+  transform: translateY(-8px);
+  transition: all 0.4s ease-in-out;
+}

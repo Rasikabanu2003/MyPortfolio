@@ -1,0 +1,74 @@
+<div class="container py-5">
+  <h2 class="text-center mb-5 fw-bold">Software Proficiency</h2>
+
+  <!-- Add Technology Button -->
+  <div class="text-end mb-4">
+    <button class="btn btn-primary rounded-circle shadow" data-bs-toggle="modal" data-bs-target="#addTechModal">
+      <i class="bi bi-plus-lg"></i>
+    </button>
+  </div>
+
+  <!-- If a card is selected, show popup view -->
+  <div *ngIf="selectedTech; else allCards" class="popup-card-container">
+    <div class="popup-card shadow-lg">
+      <img [src]="selectedTech.image" class="popup-img" alt="{{ selectedTech.title }}">
+      <div class="popup-content p-4">
+        <h3 class="fw-bold mb-3">{{ selectedTech.title }}</h3>
+        <p>{{ selectedTech.description }}</p>
+        <button class="btn btn-secondary mt-3" (click)="closeDetails()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- All cards shown normally -->
+  <ng-template #allCards>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-4" *ngFor="let tech of technologies">
+        <div class="card tech-card shadow-lg border-0 text-white"
+             [ngStyle]="{'background-image': 'url(' + tech.image + ')'}">
+          <div class="card-overlay d-flex flex-column justify-content-end p-4">
+            <h4 class="fw-bold">{{ tech.title }}</h4>
+            <button class="btn btn-light btn-sm mt-2" (click)="showDetails(tech)">
+              View Details
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+</div>
+
+<!-- 🧩 Add Technology Modal -->
+<div class="modal fade" id="addTechModal" tabindex="-1" aria-labelledby="addTechModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addTechModalLabel">Add Technology</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Technology Title</label>
+            <input type="text" class="form-control" [(ngModel)]="newTech.title" name="title" required />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" [(ngModel)]="newTech.description" name="description" required></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Image URL</label>
+            <input type="text" class="form-control" [(ngModel)]="newTech.image" name="image" />
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" (click)="addTechnology()">Add</button>
+      </div>
+    </div>
+  </div>
+</div>

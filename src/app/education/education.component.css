@@ -1,0 +1,27 @@
+/* Card styling */
+.education-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.education-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Card images */
+.education-card img {
+  height: 250px;
+  object-fit: cover;
+}
+
+/* Button styling */
+.btn-primary {
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  border: none;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(90deg, #2575fc, #6a11cb);
+}
